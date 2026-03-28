@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-card">
+    <p class="kicker">NLP + Explainable AI</p>
+    <h1>Detect narrative manipulation before it shapes public opinion.</h1>
+    <p>
+      This system analyzes emotional framing, authority bias, religious pressure, political rhetoric,
+      and anti-constitutional intent in articles and long-form text.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('analyze_page') }}" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <article class="feature">
+    <h3>What it detects</h3>
+    <p>Manipulative language, religious manipulation, political manipulation, and anti-constitutional patterns.</p>
+  </article>
+  <article class="feature">
+    <h3>Why it matters</h3>
+    <p>Content can be factually correct yet psychologically manipulative through framing, urgency, and selective cues.</p>
+  </article>
+  <article class="feature">
+    <h3>Transparent output</h3>
+    <p>Each category returns Yes/No plus the exact lines that triggered the decision and confidence score.</p>
+  </article>
+</section>
+{% endblock %}

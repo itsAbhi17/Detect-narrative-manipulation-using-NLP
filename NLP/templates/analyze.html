@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="analyzer-wrap">
+  <div class="panel">
+    <h1>Narrative Manipulation Detection</h1>
+    <p>Paste an article below and run category-wise analysis.</p>
+
+    <label for="articleInput">Article text</label>
+    <textarea id="articleInput" placeholder="Paste article content here..."></textarea>
+    <button id="analyzeBtn" class="btn btn-primary">Check Narration</button>
+    <p id="status" class="status"></p>
+  </div>
+
+  <div class="panel metrics-panel" id="metricsPanel">
+    <h2>Model Evaluation</h2>
+    <p id="metricSummary">Loading evaluation metrics...</p>
+  </div>
+
+  <div class="panel result-panel" id="resultPanel" hidden>
+    <h2>Analysis Result</h2>
+    <div id="riskBadge"></div>
+    <div id="categoryGrid" class="category-grid"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
