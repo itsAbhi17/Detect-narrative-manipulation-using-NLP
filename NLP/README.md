@@ -1,106 +1,144 @@
-﻿# Narrative Manipulation Detection System
+# 🛡️ Detect Narrative Manipulation using NLP
 
-Flask + NLP project that detects whether an article contains:
-- Manipulative language
-- Religious manipulation
-- Political manipulation
-- Anti-constitutional content
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Flask](https://img.shields.io/badge/Flask-Web%20App-lightgrey.svg)](https://flask.palletsprojects.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Vercel](https://img.shields.io/badge/Deployed-Vercel-black)](https://vercel.com/)
 
-For each category, the output includes:
-- Yes/No flag
-- Confidence score
-- Which line(s) of text triggered the detection
+A machine learning-powered system built with Flask and Python that detects manipulative patterns in text. This application analyzes articles or text to identify:
 
-## Project Structure
+- 🎭 **General Manipulative Language**
+- ⛪ **Religious Manipulation**
+- 🏛️ **Political Manipulation**
+- ⚖️ **Anti-Constitutional Content**
 
-- `app.py` - Flask app and API routes
-- `detector.py` - Inference pipeline + explainable line-level detection
-- `train_model.py` - Train Logistic Regression models and compute evaluation metrics
-- `templates/` - Intro and analyzer UI pages
-- `static/` - CSS and frontend JavaScript
-- `models/` - Saved ML artifacts and metrics JSON
-- `vercel.json` - Vercel deployment config
+It not only flags content but also provides **explainable line-level detection**, highlighting exactly which sentences triggered the models and providing confidence scores.
 
-## How to Run Locally
+---
 
-1. Create and activate virtual environment:
+## ✨ Features
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+- **Multi-Category Analysis**: Evaluates text across 4 different manipulation categories using specialized Logistic Regression models.
+- **Explainable AI**: Breaks down articles line-by-line to indicate the exact problematic phrases.
+- **Rule-Based + ML Hybrid Approach**: Combines robust TF-IDF vectorization/ML with exact keyword matching to catch nuances.
+- **Web Interface**: A clean UI (with Intro and Analyzer pages) for submitting text and visualizing flagged excerpts.
+- **REST API**: API endpoints available for programmatic access and evaluations.
+
+## 📂 Project Structure
+
+```text
+Detect-narrative-manipulation-using-NLP/
+├── NLP/
+│   ├── app.py               # Main Flask application and API routes
+│   ├── detector.py          # Inference pipeline + Explainable logic
+│   ├── train_model.py       # ML Model training scripts (Logistic Regression)
+│   ├── requirements.txt     # Python dependencies
+│   ├── runtime.txt          # Python runtime selection for deployment
+│   ├── vercel.json          # Deployment configuration for Vercel
+│   ├── templates/           # HTML templates for the Web UI
+│   ├── static/              # CSS, JS, and static assets
+│   └── models/              # Saved joblib models & metrics artifacts
 ```
 
-2. Install dependencies:
+## 🚀 Getting Started
 
-```powershell
+### Prerequisites
+- Python 3.8+
+- [Git](https://git-scm.com/)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/itsAbhi17/Detect-narrative-manipulation-using-NLP.git
+cd Detect-narrative-manipulation-using-NLP/NLP
+```
+> **Note**: All the application code operates out of the inner `NLP` directory!
+
+### 2. Set Up Virtual Environment
+```bash
+# Create the environment
+python -m venv .venv
+
+# Activate it (Windows PowerShell)
+.\.venv\Scripts\Activate.ps1
+
+# Activate it (Mac/Linux)
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-3. Train model and generate metrics:
-
-```powershell
+### 4. Train the Machine Learning Models
+*The project ships with a training script and embedded starter data. You must run this command before starting the server to generate model weights (`.joblib` files) inside the `models/` folder.*
+```bash
 python train_model.py
 ```
 
-4. Start Flask app:
-
-```powershell
+### 5. Run the Application
+```bash
 python app.py
 ```
+Open your browser and navigate to [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-5. Open browser:
-- `http://127.0.0.1:5000`
+---
 
-## API Endpoints
+## 📡 API Endpoints
 
-- `GET /` - Intro page with Get Started button
-- `GET /analyze` - Analyzer UI
-- `POST /api/analyze` - Analyze article text
-- `GET /api/metrics` - Model evaluation metrics (accuracy/F1)
+You can integrate this tool into other pipelines using its REST API.
 
-### Sample Request
+| Endpoint | Method | Description |
+| :--- | :---: | :--- |
+| `/` | `GET` | Intro page with Get Started interface |
+| `/analyze` | `GET` | Web UI for text analysis |
+| `/api/analyze` | `POST` | Core service: Analyzes article text and returns JSON data |
+| `/api/metrics` | `GET` | Returns model evaluation metrics (accuracy/F1 scores) |
 
-```json
-POST /api/analyze
-{
-  "article": "If you do not act now, everything will collapse..."
-}
+### Sample Analysis Request
+
+**Request**:
+```bash
+curl -X POST http://127.0.0.1:5000/api/analyze \
+     -H "Content-Type: application/json" \
+     -d '{"article": "If you do not act now, everything will collapse. Traitors are among us!"}'
 ```
 
-## ML Evaluation
+**Response Overview**:
+- `risk_level`: Low / Medium / High
+- `risk_score`: Aggregated threat probability
+- `categories`: Contains individual flags, scores, and specific `evidence_lines` for Religious, Political, Anti-Constitutional, and Manipulative categories.
 
-`train_model.py` trains one Logistic Regression classifier per category using TF-IDF features.
-It reports:
-- Accuracy
-- Precision
-- Recall
-- F1
-- Macro averages
+---
 
-Saved to: `models/metrics.json`.
+## 🏗️ ML Model Details
 
-## Deploy on Vercel
+The system uses a hybrid methodology:
+1. **Machine Learning Classifier**: Text segments are processed via a TF-IDF Vectorizer and scored by specific Logistic Regression models for each category.
+2. **Deterministic Rulesets**: Specific keywords ("act now", "traitor", "suspend constitution") boost confidence scores or manually trigger flags.
 
-1. Install Vercel CLI and login:
+You can modify training datasets and run `python train_model.py` to continuously improve accuracy (metrics logged in `models/metrics.json`).
 
-```powershell
+---
+
+## 🌩️ Deployment
+
+The project is configured for serverless deployment on [Vercel](https://vercel.com/) via the included `vercel.json`.
+
+```bash
+# Make sure to install the Vercel CLI
 npm i -g vercel
+
+# Login
 vercel login
-```
 
-2. Deploy:
-
-```powershell
+# Deploy to preview and production (inside the NLP/ folder)
 vercel
-```
-
-3. Production deploy:
-
-```powershell
 vercel --prod
 ```
 
-## Notes
+## 📝 Future Improvements
 
-- Current training data is starter data embedded in `train_model.py` for quick setup.
-- For better real-world accuracy, replace with a larger annotated dataset and retrain.
+- Replace the embedded toy dataset with a large-scale, formally annotated dataset for production-grade accuracy.
+- Build visualizations on the frontend for `risk_score` meters.
+- Add additional manipulation classes.
